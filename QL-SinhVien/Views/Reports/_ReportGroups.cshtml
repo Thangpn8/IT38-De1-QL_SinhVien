@@ -1,0 +1,14 @@
+@model IReadOnlyList<ReportGroupRow>
+<div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Tên</th>
+            <th scope="col" class="text-end">Số lớp</th><th scope="col" class="text-end">Số sinh viên</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><th scope="row">@item.Code</th><td>@item.Name</td>
+                <td class="text-end">@item.ClassCount</td><td class="text-end">@item.StudentCount</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

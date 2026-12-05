@@ -1,0 +1,18 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QL-SinhVien", "QL-SinhVien\QL-SinhVien.csproj", "{C6B64A80-1407-4F94-B257-A86C0EAA6391}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C6B64A80-1407-4F94-B257-A86C0EAA6391}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6B64A80-1407-4F94-B257-A86C0EAA6391}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6B64A80-1407-4F94-B257-A86C0EAA6391}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6B64A80-1407-4F94-B257-A86C0EAA6391}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

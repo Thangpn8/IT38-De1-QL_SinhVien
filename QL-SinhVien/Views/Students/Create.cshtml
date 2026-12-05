@@ -1,0 +1,5 @@
+@model Student
+@{ ViewData["Title"] = "Thêm sinh viên"; }
+<div class="page-title-row"><div><span class="eyebrow text-green">QUẢN TRỊ DỮ LIỆU</span><h1>Thêm sinh viên</h1><p>Nhập thông tin hồ sơ mới. Trường có dấu * là bắt buộc.</p></div><a asp-action="Index" class="btn btn-light">Quay lại danh sách</a></div>
+<section class="content-card form-card"><form asp-action="Create" method="post"><partial name="_StudentForm" model="Model"/><div class="form-footer"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-primary">Lưu hồ sơ</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }

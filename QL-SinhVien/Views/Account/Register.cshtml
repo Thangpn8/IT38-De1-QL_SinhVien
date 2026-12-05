@@ -1,0 +1,11 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Đăng ký thành viên"; }
+<div class="auth-wrap"><section class="auth-card"><div class="auth-heading"><span class="brand-mark large">SV</span><span class="eyebrow text-green">TẠO TÀI KHOẢN</span><h1>Tham gia QL-SinhVien</h1><p>Đăng ký thành viên để tra cứu danh sách sinh viên.</p></div>
+<form asp-action="Register" method="post"><div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" autocomplete="name" placeholder="Họ và tên"/><span asp-validation-for="FullName" class="text-danger small"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="email" placeholder="ten@abc.edu"/><span asp-validation-for="Email" class="text-danger small"></span></div>
+<div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự"/><span asp-validation-for="Password" class="text-danger small"></span><div class="form-text">Cần có chữ hoa, chữ thường, số và ký tự đặc biệt.</div></div>
+<div class="mb-4"><label asp-for="ConfirmPassword" class="form-label"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Nhập lại mật khẩu"/><span asp-validation-for="ConfirmPassword" class="text-danger small"></span></div>
+<button type="submit" class="btn btn-primary w-100 btn-lg">Tạo tài khoản thành viên</button></form><p class="auth-switch">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p></section>
+<aside class="auth-side"><span class="eyebrow">AN TOÀN TỪ ĐẦU</span><h2>Tài khoản của bạn, quyền truy cập rõ ràng.</h2><p>Đăng ký công khai chỉ tạo quyền Thành viên. Chỉ quản trị viên mới được thêm, sửa, xóa hồ sơ.</p><div class="side-metrics"><div><b>MEMBER</b><span>Tra cứu danh sách</span></div><div><b>ADMIN</b><span>Quản lý dữ liệu</span></div></div></aside></div>
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }

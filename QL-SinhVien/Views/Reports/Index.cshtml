@@ -1,0 +1,89 @@
+@model StudentReportViewModel
+@{ ViewData["Title"] = "Thống kê và báo cáo"; }
+
+<div class="page-title-row">
+    <div>
+        <span class="eyebrow text-green">SĨ SỐ SINH VIÊN</span>
+        <h1>Thống kê và báo cáo</h1>
+        <p>Xem số sinh viên theo khoa, khóa và lớp; tải kết quả đã lọc dưới dạng Excel.</p>
+    </div>
+    <a class="btn btn-success" asp-action="ExportExcel"
+       asp-route-departmentId="@Model.DepartmentId" asp-route-cohortId="@Model.CohortId"
+       asp-route-classRoomId="@Model.ClassRoomId">Xuất Excel (.xlsx)</a>
+</div>
+
+<section class="panel filter-panel mb-4" aria-label="Bộ lọc báo cáo">
+    <form asp-action="Index" method="get">
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="DepartmentId" class="form-label">Khoa</label>
+                <select asp-for="DepartmentId" asp-items="Model.DepartmentOptions" class="form-select">
+                    <option value="">Tất cả khoa</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="CohortId" class="form-label">Khóa</label>
+                <select asp-for="CohortId" asp-items="Model.CohortOptions" class="form-select">
+                    <option value="">Tất cả khóa</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ClassRoomId" class="form-label">Lớp</label>
+                <select asp-for="ClassRoomId" asp-items="Model.ClassRoomOptions" class="form-select">
+                    <option value="">Tất cả lớp</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Áp dụng bộ lọc</button>
+        <a class="btn btn-light" asp-action="Index">Xóa lọc</a>
+    </form>
+    <p class="form-text mb-0">Nhấn <strong>Áp dụng bộ lọc</strong> trước khi xuất để tải đúng kết quả đang xem.</p>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Tổng sinh viên</div><div class="stat-value">@Model.TotalStudents</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Số lớp</div><div class="stat-value">@Model.Classes.Count</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Khoa có lớp trong phạm vi lọc</div><div class="stat-value">@Model.ByDepartment.Count</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Khóa có lớp trong phạm vi lọc</div><div class="stat-value">@Model.ByCohort.Count</div></div></div>
+</div>
+
+@if (Model.Classes.Count == 0)
+{
+    <div class="alert alert-info" role="status">Không có lớp phù hợp với bộ lọc đã chọn.</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <section class="panel h-100" aria-labelledby="byDepartment">
+                <h2 class="h5" id="byDepartment">Thống kê theo khoa</h2>
+                <partial name="_ReportGroups" model="Model.ByDepartment" />
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="panel h-100" aria-labelledby="byCohort">
+                <h2 class="h5" id="byCohort">Thống kê theo khóa</h2>
+                <partial name="_ReportGroups" model="Model.ByCohort" />
+            </section>
+        </div>
+    </div>
+    <section class="panel" aria-labelledby="byClass">
+        <h2 class="h5" id="byClass">Thống kê theo lớp</h2>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0" aria-labelledby="byClass">
+                <thead><tr>
+                    <th scope="col">Mã lớp</th><th scope="col">Tên lớp</th><th scope="col">Khoa</th>
+                    <th scope="col">Khóa</th><th scope="col" class="text-end">Số sinh viên</th>
+                </tr></thead>
+                <tbody>
+                @foreach (var row in Model.Classes)
+                {
+                    <tr><th scope="row">@row.Code</th><td>@row.Name</td><td>@row.DepartmentCode — @row.DepartmentName</td>
+                        <td>@row.CohortCode — @row.CohortName</td><td class="text-end">@row.StudentCount</td></tr>
+                }
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="4">Tổng cộng</th><td class="text-end fw-bold">@Model.TotalStudents</td></tr></tfoot>
+            </table>
+        </div>
+    </section>
+}

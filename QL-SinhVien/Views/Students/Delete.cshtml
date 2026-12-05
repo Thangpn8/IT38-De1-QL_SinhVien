@@ -1,0 +1,4 @@
+@model Student
+@{ ViewData["Title"] = "Xóa sinh viên"; }
+<div class="page-title-row"><div><span class="eyebrow text-danger">XÁC NHẬN THAO TÁC</span><h1>Xóa hồ sơ sinh viên</h1><p>Thao tác này không thể hoàn tác.</p></div></div>
+<section class="content-card delete-card"><div class="delete-symbol">!</div><h2>Bạn có chắc chắn muốn xóa hồ sơ này?</h2><dl class="detail-grid"><dt>Mã sinh viên</dt><dd>@Model.StudentCode</dd><dt>Họ và tên</dt><dd>@Model.FullName</dd><dt>Khoa / lớp</dt><dd>@Model.ClassRoom.Department.Name / @Model.ClassRoom.ClassCode</dd></dl><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-footer"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-danger">Xóa sinh viên</button></form></section>

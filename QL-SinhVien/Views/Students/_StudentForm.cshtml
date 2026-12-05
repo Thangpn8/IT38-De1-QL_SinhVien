@@ -1,0 +1,36 @@
+@model Student
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var classOptions = (IReadOnlyList<SelectListItem>)ViewData["ClassOptions"]!;
+    var creatingStudent = string.Equals(ViewContext.RouteData.Values["action"] as string, "Create", StringComparison.OrdinalIgnoreCase);
+}
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<div class="row g-3"><div class="col-md-6"><label asp-for="StudentCode" class="form-label"></label><input asp-for="StudentCode" class="form-control" placeholder="Ví dụ: SV2026001"/><span asp-validation-for="StudentCode" class="text-danger small"></span></div>
+<div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" placeholder="Họ và tên sinh viên"/><span asp-validation-for="FullName" class="text-danger small"></span></div>
+<div class="col-md-6"><label asp-for="DateOfBirth" class="form-label">Ngày sinh</label><input asp-for="DateOfBirth" class="form-control" type="date"/><span asp-validation-for="DateOfBirth" class="text-danger small"></span></div>
+<div class="col-md-6"><label asp-for="Gender" class="form-label">Giới tính</label><select asp-for="Gender" class="form-select"><option value="">Chưa chọn</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></div>
+<div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" placeholder="ten@abc.edu"/><span asp-validation-for="Email" class="text-danger small"></span></div>
+<div class="col-md-6"><label asp-for="Phone" class="form-label">Điện thoại</label><input asp-for="Phone" class="form-control"/><span asp-validation-for="Phone" class="text-danger small"></span></div>
+<div class="col-12 border-top pt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <label asp-for="ClassRoomId" class="form-label fw-semibold mb-0">Lớp hành chính *</label>
+        @if (creatingStudent)
+        {
+            <a asp-controller="Catalog" asp-action="Create" asp-route-kind="lop" asp-route-thenAddStudent="true" class="btn btn-outline-primary btn-sm">+ Tạo lớp mới</a>
+        }
+        else
+        {
+            <a asp-controller="Catalog" asp-action="Create" asp-route-kind="lop" asp-route-thenEditStudentId="@Model.Id" class="btn btn-outline-primary btn-sm">+ Tạo lớp mới</a>
+        }
+    </div>
+    <select asp-for="ClassRoomId" asp-items="classOptions" class="form-select" required aria-describedby="classHelp">
+        <option value="">-- Chọn lớp --</option>
+    </select>
+    <span asp-validation-for="ClassRoomId" class="text-danger small"></span>
+    <div id="classHelp" class="form-text">Mỗi lựa chọn hiển thị mã lớp, khoa và khóa. Nếu chưa có lớp phù hợp, hãy tạo lớp trước khi nhập hồ sơ để không mất nội dung chưa lưu.</div>
+    @if (classOptions.Count == 0)
+    {
+        <p class="alert alert-warning mt-2 mb-0">Chưa có lớp nào. Hãy chọn <strong>Tạo lớp mới</strong> trước khi lưu hồ sơ.</p>
+    }
+</div>
+<div class="col-12"><label asp-for="Address" class="form-label">Địa chỉ</label><textarea asp-for="Address" class="form-control" rows="2" placeholder="Địa chỉ (không bắt buộc)"></textarea><span asp-validation-for="Address" class="text-danger small"></span></div></div>

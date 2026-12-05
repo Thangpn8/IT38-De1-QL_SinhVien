@@ -1,0 +1,61 @@
+@model CatalogInput
+@{
+    var kind = (string)ViewData["Kind"]!;
+    var label = ((string)ViewData["Label"]!).ToLowerInvariant();
+    var id = (int?)ViewData["Id"];
+    var thenAddStudent = ViewData["ThenAddStudent"] is true ? "true" : null;
+    var thenEditStudentId = (int?)ViewData["ThenEditStudentId"];
+    var action = id.HasValue ? "Edit" : "Create";
+    var heading = (id.HasValue ? "Sửa " : "Thêm ") + label;
+    ViewData["Title"] = heading;
+}
+<div class="page-title-row"><div><span class="eyebrow text-green">DANH MỤC ĐÀO TẠO</span><h1>@heading</h1></div></div>
+<div class="panel p-4">
+    @if (ViewData["MissingOptions"] is true)
+    {
+        <div class="alert alert-warning">Tạo ít nhất một <a asp-action="Create" asp-route-kind="khoa">khoa</a> và một <a asp-action="Create" asp-route-kind="khoahoc">khóa</a> trước khi thêm lớp.</div>
+    }
+    <form asp-action="@action" asp-route-kind="@kind" asp-route-id="@id" method="post">
+        @if (thenAddStudent is not null) { <input type="hidden" name="thenAddStudent" value="@thenAddStudent" /> }
+        @if (thenEditStudentId.HasValue) { <input type="hidden" name="thenEditStudentId" value="@thenEditStudentId" /> }
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-md-4"><label asp-for="Code" class="form-label">Mã @label</label>
+                <input asp-for="Code" class="form-control" maxlength="@(kind == "lop" ? 30 : 20)" required />
+                <span asp-validation-for="Code" class="text-danger"></span></div>
+            <div class="col-md-8"><label asp-for="Name" class="form-label">Tên @label</label>
+                <input asp-for="Name" class="form-control" maxlength="@(kind == "khoahoc" ? 80 : kind == "lop" ? 100 : 120)" required />
+                <span asp-validation-for="Name" class="text-danger"></span></div>
+            @if (kind == "khoahoc")
+            {
+                <div class="col-md-4"><label asp-for="StartYear" class="form-label">Năm bắt đầu</label>
+                    <input asp-for="StartYear" type="number" min="1900" max="2100" class="form-control" required />
+                    <span asp-validation-for="StartYear" class="text-danger"></span></div>
+            }
+            @if (kind == "lop")
+            {
+                <div class="col-md-6"><label asp-for="DepartmentId" class="form-label">Khoa</label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select" required><option value="">Chọn khoa</option></select>
+                    <span asp-validation-for="DepartmentId" class="text-danger"></span></div>
+                <div class="col-md-6"><label asp-for="CohortId" class="form-label">Khóa</label>
+                    <select asp-for="CohortId" asp-items="ViewBag.Cohorts" class="form-select" required><option value="">Chọn khóa</option></select>
+                    <span asp-validation-for="CohortId" class="text-danger"></span></div>
+            }
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary" disabled="@(ViewData["MissingOptions"] is true)">Lưu</button>
+            @if (thenEditStudentId.HasValue)
+            {
+                <a class="btn btn-light" asp-controller="Students" asp-action="Edit" asp-route-id="@thenEditStudentId">Quay lại hồ sơ</a>
+            }
+            else if (thenAddStudent is not null)
+            {
+                <a class="btn btn-light" asp-controller="Students" asp-action="Create">Quay lại thêm sinh viên</a>
+            }
+            else
+            {
+                <a class="btn btn-light" asp-action="Index" asp-route-kind="@kind">Quay lại</a>
+            }
+        </div>
+    </form>
+</div>

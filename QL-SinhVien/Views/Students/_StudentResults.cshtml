@@ -1,0 +1,16 @@
+@model StudentListViewModel
+@{
+    var exportUrl = Url.Action("ExportResults", "Students", new
+    {
+        search = Model.Search,
+        departmentId = Model.DepartmentId,
+        cohortId = Model.CohortId,
+        classRoomId = Model.ClassRoomId
+    });
+}
+<p class="result-count mb-3" data-export-url="@exportUrl">@Model.TotalCount kết quả phù hợp với tìm kiếm và bộ lọc.</p>
+<div class="panel table-panel"><div class="table-responsive"><table class="table align-middle student-table"><thead><tr><th>Mã sinh viên</th><th>Họ và tên</th><th>Khoa</th><th>Khóa / lớp</th><th>Email</th>@if (User.IsInRole("Admin")) { <th class="text-end">Thao tác</th> }</tr></thead><tbody>
+@if (Model.Students.Count == 0) { <tr><td colspan="6"><div class="empty-inline"><span class="empty-icon small">⌕</span><strong>Không tìm thấy sinh viên</strong><span>Thử từ khóa hoặc tiêu chí lọc khác.</span></div></td></tr> }
+@foreach (var s in Model.Students) { <tr><td><span class="student-code">@s.StudentCode</span></td><td><div class="student-name"><span class="avatar">@s.FullName.Trim().Substring(0,1)</span><span>@s.FullName</span></div></td><td>@s.ClassRoom.Department.Name</td><td><span class="class-pill">@s.ClassRoom.Cohort.Name</span><span class="class-label">@s.ClassRoom.ClassCode</span></td><td>@(s.Email ?? "—")</td>@if (User.IsInRole("Admin")) { <td class="text-end"><a class="table-action" asp-action="Edit" asp-route-id="@s.Id">Sửa</a><a class="table-action danger" asp-action="Delete" asp-route-id="@s.Id">Xóa</a></td> }</tr> }
+</tbody></table></div>
+<div class="pagination-row"><span>Trang @Model.Page / @Model.TotalPages</span><div class="btn-group"><button class="btn btn-light btn-sm ajax-page" data-page="@(Model.Page-1)" disabled="@(Model.Page <= 1)">Trước</button><button class="btn btn-light btn-sm ajax-page" data-page="@(Model.Page+1)" disabled="@(Model.Page >= Model.TotalPages)">Tiếp</button></div></div></div>

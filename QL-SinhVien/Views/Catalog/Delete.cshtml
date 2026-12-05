@@ -1,0 +1,17 @@
+@model CatalogInput
+@{
+    var kind = (string)ViewData["Kind"]!;
+    var label = ((string)ViewData["Label"]!).ToLowerInvariant();
+    var id = (int)ViewData["Id"]!;
+    ViewData["Title"] = "Xóa " + label;
+}
+<div class="page-title-row"><div><span class="eyebrow text-green">DANH MỤC ĐÀO TẠO</span><h1>Xóa @label</h1></div></div>
+<div class="panel p-4">
+    <p>Xác nhận xóa <strong>@Model.Code — @Model.Name</strong>?</p>
+    <p class="text-muted">Không thể xóa khoa hoặc khóa đang có lớp, hoặc lớp đang có sinh viên.</p>
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <form asp-action="Delete" asp-route-kind="@kind" asp-route-id="@id" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" asp-route-kind="@kind" class="btn btn-light">Quay lại</a>
+    </form>
+</div>
