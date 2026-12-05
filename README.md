@@ -109,3 +109,4 @@ Bản bài tập dùng `EnsureCreated` để người chấm chạy ngay mà kh�
 - Cổng đang được dùng: dùng `dotnet run --urls http://localhost:5080` và mở URL tương ứng.
 - Lỗi chứng chỉ HTTPS cục bộ: chạy `dotnet dev-certs https --trust` trên Windows; hoặc chạy HTTP cục bộ cho demo.
 - Không đăng nhập được: cấu hình demo chỉ áp dụng Development; kiểm tra `ASPNETCORE_ENVIRONMENT` và cấu hình `SeedAdmin`. Không xóa cơ sở dữ liệu có hồ sơ cần giữ.
+The End
