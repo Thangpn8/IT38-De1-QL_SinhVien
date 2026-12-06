@@ -66,6 +66,7 @@ public static class DbSeeder
 
         if (!isDevelopment) return;
         await SeedAccountAsync(db, userManager, configuration.GetSection("SeedAdmin"), "Quản trị viên demo", Roles.Admin);
+        await SeedAccountAsync(db, userManager, configuration.GetSection("SeedStaff"), "Giáo vụ demo", Roles.Staff);
 
         // Tài khoản sinh viên demo gắn với hồ sơ đầu tiên chưa có tài khoản.
         var student = await db.Students.OrderBy(s => s.Id).FirstOrDefaultAsync(s => s.UserId == null);

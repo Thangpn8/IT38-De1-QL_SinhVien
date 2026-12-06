@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Services;
 
 namespace QLSinhVien.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = Roles.Management)]
 [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class ReportsController(StudentReportService reports) : Controller
 {

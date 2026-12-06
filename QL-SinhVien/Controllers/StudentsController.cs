@@ -11,7 +11,8 @@ using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 
-[Authorize(Roles = "Admin,Member")]
+// Quản trị viên và Giáo vụ: xem, tìm kiếm, thêm, sửa, xóa hồ sơ sinh viên.
+[Authorize(Roles = Roles.Management)]
 public class StudentsController(ApplicationDbContext db, IStudentStatisticsService statistics,
     UserManager<ApplicationUser> userManager) : Controller
 {
@@ -81,7 +82,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return string.IsNullOrEmpty(term) ? null : term;
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Create(int? classRoomId = null)
     {
@@ -91,7 +91,7 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return View(new Student { DateOfBirth = DateTime.Today.AddYears(-20), ClassRoomId = selected });
     }
 
-    [HttpPost, Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Student student)
     {
         await ValidateStudentAsync(student);
@@ -106,7 +106,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id, int? classRoomId = null)
     {
@@ -118,7 +117,7 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return View(student);
     }
 
-    [HttpPost, Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, Student student)
     {
         if (id != student.Id) return BadRequest();
@@ -140,7 +139,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
         var student = await db.Students.AsNoTracking().Include(s => s.ClassRoom)
@@ -149,7 +147,7 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return student is null ? NotFound() : View(student);
     }
 
-    [HttpPost, ActionName("Delete"), Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var student = await db.Students.FindAsync(id);

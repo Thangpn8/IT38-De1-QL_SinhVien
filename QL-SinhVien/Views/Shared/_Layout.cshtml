@@ -26,12 +26,16 @@
         @if (User.IsInRole("SinhVien")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Profile" asp-action="Index">Hồ sơ của tôi</a></li>
         }
-        @if (User.IsInRole("Admin") || User.IsInRole("Member")) {
+        @if (User.IsInRole("Admin") || User.IsInRole("GiaoVu")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Index">Sinh viên</a></li>
         }
         @if (User.IsInRole("Admin")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Catalog" asp-action="Index" asp-route-kind="khoa">Danh mục đào tạo</a></li>
+        }
+        @if (User.IsInRole("Admin") || User.IsInRole("GiaoVu")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Index">Báo cáo</a></li>
+        }
+        @if (User.IsInRole("Admin")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Users">Tài khoản</a></li>
         }
       </ul>

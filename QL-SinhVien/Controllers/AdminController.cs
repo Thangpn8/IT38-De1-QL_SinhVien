@@ -2,13 +2,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 using QLSinhVien.Models.ViewModels;
 using QLSinhVien.Services;
 
 namespace QLSinhVien.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = Roles.Admin)]
 public class AdminController(UserManager<ApplicationUser> userManager, IStudentStatisticsService statistics) : Controller
 {
     public async Task<IActionResult> Users()
@@ -16,7 +17,7 @@ public class AdminController(UserManager<ApplicationUser> userManager, IStudentS
         var users = await userManager.Users.AsNoTracking().OrderBy(u => u.Email).ToListAsync();
         var rows = new List<AdminUserRowViewModel>();
         foreach (var user in users)
-            rows.Add(new AdminUserRowViewModel(user.Id, user.FullName, user.Email ?? "", string.Join(", ", await userManager.GetRolesAsync(user))));
+            rows.Add(new AdminUserRowViewModel(user.Id, user.FullName, user.Email ?? "", string.Join(", ", (await userManager.GetRolesAsync(user)).Select(Roles.DisplayName))));
         return View(rows);
     }
 
@@ -32,7 +33,7 @@ public class AdminController(UserManager<ApplicationUser> userManager, IStudentS
         {
             await userManager.AddToRoleAsync(user, model.Role);
             statistics.Invalidate();
-            TempData["Success"] = $"Đã tạo tài khoản {model.Role}.";
+            TempData["Success"] = $"Đã tạo tài khoản {Roles.DisplayName(model.Role)}.";
             return RedirectToAction(nameof(Users));
         }
         foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
