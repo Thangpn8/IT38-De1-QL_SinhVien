@@ -1,4 +1,49 @@
-@model List<QLSinhVien.Controllers.AdminUserRowViewModel>
+@model UserListViewModel
 @{ ViewData["Title"] = "Quản lý tài khoản"; }
-<div class="page-title-row"><div><span class="eyebrow text-green">KHU VỰC QUẢN TRỊ</span><h1>Quản lý tài khoản</h1><p>Tạo tài khoản Quản trị viên hoặc Giáo vụ và xem vai trò hiện có. Sinh viên tự đăng ký bằng mã sinh viên và ngày sinh.</p></div><a asp-action="CreateUser" class="btn btn-primary">+ Tạo tài khoản</a></div>
-<div class="panel table-panel"><div class="table-responsive"><table class="table align-middle student-table"><thead><tr><th>Họ và tên</th><th>Email</th><th>Vai trò</th></tr></thead><tbody>@foreach(var u in Model){<tr><td><div class="student-name"><span class="avatar">@u.FullName.Trim().Substring(0,1)</span>@u.FullName</div></td><td>@u.Email</td><td><span class="role-pill">@u.Roles</span></td></tr>}</tbody></table></div><div class="pagination-row">Tổng cộng @Model.Count tài khoản</div></div>
+<div class="page-title-row">
+    <div><span class="eyebrow text-green">KHU VỰC QUẢN TRỊ</span><h1>Quản lý tài khoản</h1>
+        <p>Tạo tài khoản Quản trị viên / Giáo vụ, khóa hoặc mở khóa, đặt lại mật khẩu tạm. Sinh viên tự đăng ký bằng mã SV + ngày sinh.</p></div>
+    <a asp-action="CreateUser" class="btn btn-primary"><i class="bi bi-person-plus"></i> Tạo tài khoản</a>
+</div>
+<nav class="nav nav-pills catalog-tabs gap-2 mb-3" aria-label="Lọc theo vai trò">
+    <a class="nav-link @(Model.Role is null ? "active" : "")" asp-action="Users">Tất cả</a>
+    @foreach (var r in Roles.All)
+    {
+        <a class="nav-link @(Model.Role == r ? "active" : "")" asp-action="Users" asp-route-role="@r">@Roles.DisplayName(r)</a>
+    }
+</nav>
+<div class="panel table-panel"><div class="table-responsive">
+    <table class="table align-middle student-table">
+        <thead><tr><th>Họ và tên</th><th>Email</th><th>Vai trò</th><th>Mã SV</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var u in Model.Users)
+        {
+            var initial = string.IsNullOrWhiteSpace(u.FullName) ? "?" : u.FullName.Trim()[..1];
+            <tr>
+                <td><div class="student-name"><span class="avatar">@initial</span>@u.FullName</div></td>
+                <td>@u.Email</td>
+                <td>@foreach (var r in u.Roles) { <span class="role-pill me-1">@Roles.DisplayName(r)</span> }</td>
+                <td>@(u.StudentCode ?? "—")</td>
+                <td>@if (u.IsLocked) { <span class="status-pill status-locked">Đã khóa</span> } else { <span class="status-pill status-active">Hoạt động</span> }</td>
+                <td class="text-end text-nowrap">
+                    @if (u.IsCurrentUser)
+                    {
+                        <a class="table-action" asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a>
+                    }
+                    else
+                    {
+                        <form asp-action="ToggleLock" asp-route-id="@u.Id" asp-route-role="@Model.Role" method="post" class="d-inline"
+                              data-confirm="@(u.IsLocked ? $"Mở khóa tài khoản {u.Email}?" : $"Khóa tài khoản {u.Email}? Người này sẽ bị đăng xuất trong vòng 1 phút.")">
+                            <button type="submit" class="btn btn-link table-action p-0">@(u.IsLocked ? "Mở khóa" : "Khóa")</button>
+                        </form>
+                        <form asp-action="ResetPassword" asp-route-id="@u.Id" asp-route-role="@Model.Role" method="post" class="d-inline"
+                              data-confirm="Đặt lại mật khẩu tạm cho @u.Email?">
+                            <button type="submit" class="btn btn-link table-action danger p-0">Đặt lại mật khẩu</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div><div class="pagination-row">Tổng cộng @Model.Users.Count tài khoản</div></div>

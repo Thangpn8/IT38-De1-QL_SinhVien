@@ -41,7 +41,7 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
             return RedirectToAction("Index", "Home");
         }
         ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "Tài khoản tạm khóa do đăng nhập sai nhiều lần. Vui lòng thử lại sau."
+            ? "Tài khoản đang bị khóa (đăng nhập sai nhiều lần hoặc bị quản trị viên khóa). Vui lòng thử lại sau hoặc liên hệ quản trị viên."
             : "Email hoặc mật khẩu không đúng.");
         return View(model);
     }

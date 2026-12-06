@@ -132,3 +132,4 @@
 .status-active{background:#eaf5df;color:#4e8b30}
 .status-locked{background:#fdecea;color:#b0443e}
 .form-card-narrow{max-width:620px}
+.btn-link.table-action{font-size:inherit;vertical-align:baseline;border:0}
