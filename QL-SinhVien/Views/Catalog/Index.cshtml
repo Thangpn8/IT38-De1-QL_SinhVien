@@ -1,66 +1,78 @@
 @model CatalogIndexViewModel
-@{ ViewData["Title"] = "Danh mục đào tạo"; }
+@{
+    ViewData["Title"] = "Danh mục đào tạo";
+    var label = Model.Label.ToLowerInvariant();
+    var hasSearch = !string.IsNullOrWhiteSpace(Model.Search);
+    var placeholder = Model.Kind switch
+    {
+        "khoa" => "Nhập mã hoặc tên khoa",
+        "khoahoc" => "Nhập mã, tên khóa hoặc năm bắt đầu",
+        _ => "Nhập mã, tên lớp, khoa hoặc khóa"
+    };
+}
 <div class="page-title-row">
-    <div><span class="eyebrow text-green">QUẢN TRỊ</span><h1>Danh mục đào tạo</h1>
-        <p>Quản lý khoa, khóa và lớp dùng trong hồ sơ sinh viên.</p></div>
-    <a class="btn btn-primary" asp-action="Create" asp-route-kind="@Model.Kind">+ Thêm @Model.Label.ToLowerInvariant()</a>
+    <div><span class="eyebrow text-green">DANH MỤC ĐÀO TẠO</span><h1>Khoa, khóa và lớp</h1>
+        <p>Quản lý danh mục dùng trong hồ sơ sinh viên. Lớp là giao điểm của một khoa và một khóa.</p></div>
+    <a class="btn btn-primary" asp-action="Create" asp-route-kind="@Model.Kind"><i class="bi bi-plus-lg"></i> Thêm @label</a>
 </div>
-<nav class="nav nav-pills gap-2 mb-3" aria-label="Danh mục đào tạo">
-    <a class="nav-link @(Model.Kind == "khoa" ? "active" : "")" asp-action="Index" asp-route-kind="khoa">Khoa</a>
-    <a class="nav-link @(Model.Kind == "khoahoc" ? "active" : "")" asp-action="Index" asp-route-kind="khoahoc">Khóa</a>
-    <a class="nav-link @(Model.Kind == "lop" ? "active" : "")" asp-action="Index" asp-route-kind="lop">Lớp</a>
+<nav class="nav nav-pills catalog-tabs gap-2 mb-3" aria-label="Danh mục đào tạo">
+    <a class="nav-link @(Model.Kind == "khoa" ? "active" : "")" asp-action="Index" asp-route-kind="khoa"><i class="bi bi-building"></i> Khoa</a>
+    <a class="nav-link @(Model.Kind == "khoahoc" ? "active" : "")" asp-action="Index" asp-route-kind="khoahoc"><i class="bi bi-calendar3"></i> Khóa</a>
+    <a class="nav-link @(Model.Kind == "lop" ? "active" : "")" asp-action="Index" asp-route-kind="lop"><i class="bi bi-diagram-3"></i> Lớp</a>
 </nav>
-<section class="panel p-3">
-    <form asp-action="Index" method="get" class="mb-3" role="search">
+<section class="panel filter-panel">
+    <form asp-action="Index" method="get" role="search">
         <input type="hidden" name="kind" value="@Model.Kind" />
-        <label for="catalogSearch" class="form-label">Tìm kiếm @Model.Label.ToLowerInvariant()</label>
+        <label for="catalogSearch" class="form-label">Tìm kiếm @label</label>
         <div class="catalog-search-row">
-            <input id="catalogSearch" name="search" value="@Model.Search" class="form-control"
-                   placeholder="@(Model.Kind == "khoa" ? "Nhập mã hoặc tên khoa" : Model.Kind == "khoahoc" ? "Nhập mã, tên khóa hoặc năm bắt đầu" : "Nhập mã, tên lớp, khoa hoặc khóa")"
+            <input id="catalogSearch" name="search" value="@Model.Search" class="form-control" placeholder="@placeholder"
                    maxlength="100" autocomplete="off" aria-describedby="catalogSearchHelp" />
             <div class="search-action-pair">
-                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
-                <a class="btn btn-success" asp-action="ExportResults" asp-route-kind="@Model.Kind"
-                   asp-route-search="@Model.Search" title="Tải danh sách đang hiển thị dưới dạng Excel (.xlsx)">Xuất kết quả</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Tìm kiếm</button>
+                <a class="btn btn-success" asp-action="ExportResults" asp-route-kind="@Model.Kind" asp-route-search="@Model.Search"
+                   title="Tải danh sách đang hiển thị dưới dạng Excel (.xlsx)"><i class="bi bi-file-earmark-excel"></i> Xuất kết quả</a>
             </div>
         </div>
-        <div id="catalogSearchHelp" class="form-text">Không phân biệt chữ hoa/thường hoặc dấu tiếng Việt.</div>
-        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        <div id="catalogSearchHelp" class="form-text">Không phân biệt chữ hoa/thường hoặc dấu tiếng Việt (ví dụ "DIEU" khớp "Điều").</div>
+        @if (hasSearch)
         {
             <a class="btn btn-light btn-sm mt-2" asp-action="Index" asp-route-kind="@Model.Kind">Xóa tìm kiếm</a>
         }
     </form>
-    <h2 class="h5 mb-3">Danh sách @Model.Label.ToLowerInvariant() (@Model.Rows.Count)</h2>
-    @if (Model.Rows.Count == 0)
-    {
-        @if (!string.IsNullOrWhiteSpace(Model.Search))
-        {
-            <p class="text-muted mb-0">Không tìm thấy @Model.Label.ToLowerInvariant() phù hợp với “@Model.Search”. Thử từ khóa khác hoặc xóa tìm kiếm.</p>
-        }
-        else
-        {
-            <p class="text-muted mb-0">Chưa có dữ liệu. Chọn nút Thêm để tạo mục đầu tiên.</p>
-        }
-    }
-    else
-    {
-        <div class="table-responsive"><table class="table align-middle mb-0">
-            <thead><tr><th scope="col">Mã</th><th scope="col">Tên</th>
-                @if (Model.Kind == "khoahoc") { <th scope="col">Năm bắt đầu</th> }
-                @if (Model.Kind == "lop") { <th scope="col">Khoa</th><th scope="col">Khóa</th> }
-                <th scope="col" class="text-end">Thao tác</th></tr></thead>
+</section>
+<p class="result-count mb-3">@Model.Rows.Count @label phù hợp.</p>
+@if (Model.Rows.Count == 0)
+{
+    <div class="panel"><div class="empty-inline"><span class="empty-icon small"><i class="bi bi-search"></i></span>
+        <strong>Không có dữ liệu</strong><span>@(hasSearch ? "Thử từ khóa khác hoặc xóa tìm kiếm." : "Chọn nút Thêm để tạo mục đầu tiên.")</span></div></div>
+}
+else
+{
+    <div class="panel table-panel"><div class="table-responsive">
+        <table class="table align-middle student-table">
+            <thead><tr>
+                <th>Mã @label</th><th>Tên @label</th>
+                @if (Model.Kind == "khoahoc") { <th>Năm bắt đầu</th><th>Năm kết thúc</th> }
+                @if (Model.Kind == "lop") { <th>Khoa</th><th>Khóa</th> }
+                <th class="text-end">@(Model.Kind == "lop" ? "Số SV" : "Số lớp")</th>
+                <th class="text-end">Thao tác</th>
+            </tr></thead>
             <tbody>
             @foreach (var row in Model.Rows)
             {
-                <tr><th scope="row">@row.Code</th><td>@row.Name</td>
-                    @if (Model.Kind == "khoahoc") { <td>@row.StartYear</td> }
-                    @if (Model.Kind == "lop") { <td>@row.Department</td><td>@row.Cohort</td> }
+                <tr>
+                    <td><span class="student-code">@row.Code</span></td>
+                    <td>@row.Name</td>
+                    @if (Model.Kind == "khoahoc") { <td>@row.StartYear</td><td>@row.EndYear</td> }
+                    @if (Model.Kind == "lop") { <td>@row.Department</td><td><span class="class-pill">@row.Cohort</span></td> }
+                    <td class="text-end">@row.Count</td>
                     <td class="text-end text-nowrap">
-                        <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-kind="@Model.Kind" asp-route-id="@row.Id">Sửa</a>
-                        <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-kind="@Model.Kind" asp-route-id="@row.Id">Xóa</a>
-                    </td></tr>
+                        <a class="table-action" asp-action="Edit" asp-route-kind="@Model.Kind" asp-route-id="@row.Id">Sửa</a>
+                        <a class="table-action danger" asp-action="Delete" asp-route-kind="@Model.Kind" asp-route-id="@row.Id">Xóa</a>
+                    </td>
+                </tr>
             }
             </tbody>
-        </table></div>
-    }
-</section>
+        </table>
+    </div></div>
+}

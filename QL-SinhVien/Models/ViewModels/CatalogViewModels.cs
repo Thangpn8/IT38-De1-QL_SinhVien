@@ -14,8 +14,13 @@ public sealed class CatalogInput
     public int? CohortId { get; set; }
 }
 
+// Count: số lớp (với khoa, khóa) hoặc số sinh viên (với lớp).
 public sealed record CatalogRow(int Id, string Code, string Name, int? StartYear = null,
-    string? Department = null, string? Cohort = null);
+    string? Department = null, string? Cohort = null, int Count = 0)
+{
+    // Khóa học 4 năm: năm kết thúc tính từ năm bắt đầu, không lưu trong CSDL.
+    public int? EndYear => StartYear + 4;
+}
 
 public sealed class CatalogIndexViewModel
 {

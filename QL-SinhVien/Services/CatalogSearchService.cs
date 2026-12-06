@@ -19,7 +19,7 @@ public sealed class CatalogSearchService(ApplicationDbContext db)
                 var query = db.Departments.AsNoTracking();
                 if (term.Length > 0) query = query.Where(x => PortalSearch.Contains(x.Code, term) || PortalSearch.Contains(x.Name, term));
                 var rows = await query.OrderBy(x => x.Code)
-                    .Select(x => new CatalogRow(x.Id, x.Code, x.Name, null, null, null)).ToListAsync(cancellationToken);
+                    .Select(x => new CatalogRow(x.Id, x.Code, x.Name, null, null, null, x.ClassRooms.Count)).ToListAsync(cancellationToken);
                 return new(kind, "Khoa", term, rows);
             }
             case "khoahoc":
@@ -32,7 +32,7 @@ public sealed class CatalogSearchService(ApplicationDbContext db)
                     else query = query.Where(x => PortalSearch.Contains(x.Code, term) || PortalSearch.Contains(x.Name, term));
                 }
                 var rows = await query.OrderByDescending(x => x.StartYear).ThenBy(x => x.Code)
-                    .Select(x => new CatalogRow(x.Id, x.Code, x.Name, x.StartYear, null, null)).ToListAsync(cancellationToken);
+                    .Select(x => new CatalogRow(x.Id, x.Code, x.Name, x.StartYear, null, null, x.ClassRooms.Count)).ToListAsync(cancellationToken);
                 return new(kind, "Khóa", term, rows);
             }
             case "lop":
@@ -42,7 +42,7 @@ public sealed class CatalogSearchService(ApplicationDbContext db)
                     query = query.Where(x => PortalSearch.Contains(x.ClassCode, term) || PortalSearch.Contains(x.Name, term) ||
                         PortalSearch.Contains(x.Department.Name, term) || PortalSearch.Contains(x.Cohort.Name, term));
                 var rows = await query.OrderBy(x => x.ClassCode)
-                    .Select(x => new CatalogRow(x.Id, x.ClassCode, x.Name, null, x.Department.Name, x.Cohort.Name))
+                    .Select(x => new CatalogRow(x.Id, x.ClassCode, x.Name, null, x.Department.Name, x.Cohort.Name, x.Students.Count))
                     .ToListAsync(cancellationToken);
                 return new(kind, "Lớp", term, rows);
             }
