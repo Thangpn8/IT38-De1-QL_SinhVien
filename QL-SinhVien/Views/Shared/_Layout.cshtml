@@ -23,6 +23,9 @@
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Tổng quan</a></li>
+        @if (User.IsInRole("SinhVien")) {
+          <li class="nav-item"><a class="nav-link" asp-controller="Profile" asp-action="Index">Hồ sơ của tôi</a></li>
+        }
         @if (User.IsInRole("Admin") || User.IsInRole("Member")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Index">Sinh viên</a></li>
         }

@@ -17,7 +17,7 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
     public IActionResult Login(string? returnUrl = null)
     {
         if (User.Identity?.IsAuthenticated == true)
-            return RedirectToAction("Index", "Home");
+            return User.IsInRole(Roles.Student) ? RedirectToAction("Index", "Profile") : RedirectToAction("Index", "Home");
 
         return View(new LoginViewModel { ReturnUrl = returnUrl });
     }
@@ -34,6 +34,10 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
             HttpContext.Session.SetString("LastLoginUtc", DateTime.UtcNow.ToString("O"));
             if (!string.IsNullOrWhiteSpace(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
                 return LocalRedirect(model.ReturnUrl);
+            // Sinh viên vào thẳng hồ sơ của mình.
+            var user = await userManager.FindByEmailAsync(model.Email);
+            if (user is not null && await userManager.IsInRoleAsync(user, Roles.Student))
+                return RedirectToAction("Index", "Profile");
             return RedirectToAction("Index", "Home");
         }
         ModelState.AddModelError(string.Empty, result.IsLockedOut
@@ -87,7 +91,7 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
 
         await signInManager.SignInAsync(user, isPersistent: false);
         HttpContext.Session.SetString("LastLoginUtc", DateTime.UtcNow.ToString("O"));
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Profile");
     }
 
     [HttpPost, Authorize, ValidateAntiForgeryToken]

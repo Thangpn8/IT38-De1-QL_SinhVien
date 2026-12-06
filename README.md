@@ -27,6 +27,8 @@ Có thể chạy `run-windows.bat` ở thư mục gốc của gói.
 
 Lần khởi động đầu, SQLite tạo `QL-SinhVien/App_Data/studentportal.db`. Seeder tạo 4 khoa, 4 khóa, 16 lớp, 32 hồ sơ sinh viên giả lập và các vai trò `Admin`, `Member`, `SinhVien`. Các hồ sơ, địa chỉ, email và số điện thoại mẫu chỉ dùng để minh họa; ứng dụng không gửi thư tới các địa chỉ `@abc.edu`. Đăng ký công khai chỉ dành cho sinh viên: nhập mã sinh viên và ngày sinh đúng với hồ sơ, tài khoản mới được gắn với hồ sơ đó (vai trò `SinhVien`, mỗi hồ sơ một tài khoản). Xóa hồ sơ sinh viên thì tài khoản gắn kèm cũng bị xóa.
 
+Sau khi đăng nhập, sinh viên vào thẳng trang **Hồ sơ của tôi** (`/Profile`): xem thông tin cá nhân, khoa, khóa, lớp và tự sửa email, số điện thoại, địa chỉ. Trang này luôn lấy hồ sơ theo tài khoản đang đăng nhập nên không xem được hồ sơ người khác.
+
 Bản này thêm cột `UserId` vào bảng sinh viên. Ứng dụng dùng `EnsureCreated` nên **file CSDL tạo bởi bản trước không tự cập nhật**: hãy xóa (hoặc đổi tên) `QL-SinhVien/App_Data/studentportal.db` để ứng dụng tạo lại.
 
 Muốn làm mới dữ liệu demo: dừng ứng dụng và xóa `QL-SinhVien/App_Data/studentportal.db`, sau đó chạy lại. Không xóa file database nếu cần giữ dữ liệu.
