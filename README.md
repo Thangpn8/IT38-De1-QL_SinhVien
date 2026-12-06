@@ -10,7 +10,7 @@
 2. Mở Terminal tại thư mục chứa `QL-SinhVien.csproj`.
 3. Chạy `dotnet restore`, sau đó `dotnet run`.
 4. Mở URL HTTPS được hiện trong terminal (mặc định launch profile: `https://localhost:7184`). Chấp nhận chứng chỉ HTTPS phát triển nếu được hỏi.
-5. Ứng dụng mở màn hình **Đăng nhập** trước. Sau khi đăng nhập, ứng dụng mở **Tổng quan** (hoặc quay lại trang nội bộ đã yêu cầu). Đăng nhập bằng Admin để quản lý dữ liệu và dùng mục **Báo cáo**. Khi đăng xuất, ứng dụng trở về màn hình đăng nhập.
+5. Ứng dụng mở màn hình **Đăng nhập** trước. Sau khi đăng nhập, ứng dụng mở **Tổng quan** (hoặc quay lại trang nội bộ đã yêu cầu). Đăng nhập bằng Admin để quản lý dữ liệu và dùng mục **Thống kê**. Khi đăng xuất, ứng dụng trở về màn hình đăng nhập.
 
 Có thể chạy `run-windows.bat` ở thư mục gốc của gói.
 
@@ -41,18 +41,22 @@ Muốn làm mới dữ liệu demo: dừng ứng dụng và xóa `QL-SinhVien/Ap
 | Tổng quan (số liệu chung) | ✓ | ✓ | ✓ |
 | Tìm kiếm, lọc, xuất Excel danh sách sinh viên | ✓ | ✓ | |
 | Thêm / sửa / xóa hồ sơ sinh viên | ✓ | ✓ | |
-| Báo cáo và xuất Excel báo cáo | ✓ | ✓ | |
+| Thống kê và xuất Excel báo cáo | ✓ | ✓ | |
 | Danh mục đào tạo (khoa, khóa, lớp) | ✓ | | |
 | Tạo tài khoản Quản trị viên / Giáo vụ | ✓ | | |
+| Khóa / mở khóa tài khoản, đặt lại mật khẩu tạm | ✓ | | |
+| Đổi mật khẩu của chính mình | ✓ | ✓ | ✓ |
 | Hồ sơ của tôi, sửa thông tin liên hệ | | | ✓ |
 
 Quản trị viên tạo tài khoản Giáo vụ hoặc Quản trị viên ở mục **Tài khoản → Tạo tài khoản**. Sinh viên không được tạo ở đây mà tự đăng ký bằng mã sinh viên và ngày sinh.
+
+Trang **Tài khoản** lọc theo vai trò, hiện mã sinh viên của tài khoản đã gắn hồ sơ và trạng thái Hoạt động / Đã khóa. Admin có thể **Khóa** (người đó bị đăng xuất trong vòng 1 phút) hoặc **Đặt lại mật khẩu** (mật khẩu tạm hiện trong thông báo để Admin báo lại cho người dùng). Không tự khóa hay tự đặt lại mật khẩu của chính mình; mọi người đổi mật khẩu ở menu tên người dùng góc phải → **Đổi mật khẩu**.
 
 ## Chức năng
 
 - Đăng ký thành viên, đăng nhập/đăng xuất, khóa đăng nhập tạm thời sau nhiều lần sai.
 - Phân quyền `Admin` / `Member`; Member xem và lọc, Admin thêm/sửa/xóa hồ sơ, xem và tạo tài khoản theo vai trò.
-- Admin có mục **Danh mục đào tạo** với ba tab **Khoa**, **Khóa**, **Lớp**. Mỗi tab có hộp tìm kiếm riêng theo mã/tên; tab Khóa tìm thêm theo năm, tab Lớp tìm theo mã/tên lớp, khoa hoặc khóa. Tìm kiếm không phân biệt chữ hoa/thường hoặc dấu tiếng Việt (ví dụ `ĐIỀU` khớp `dieu`). Mỗi tab hỗ trợ thêm, sửa, xóa. Một lớp phải có khoa và khóa hợp lệ. Không thể xóa danh mục có dữ liệu liên kết.
+- Admin có mục **Danh mục đào tạo** (trang "Khoa, khóa và lớp") với ba tab **Khoa**, **Khóa**, **Lớp**; bảng hiện số lớp của mỗi khoa/khóa, số sinh viên của mỗi lớp, và năm kết thúc của khóa (năm bắt đầu + 4). Mỗi tab có hộp tìm kiếm riêng theo mã/tên; tab Khóa tìm thêm theo năm, tab Lớp tìm theo mã/tên lớp, khoa hoặc khóa. Tìm kiếm không phân biệt chữ hoa/thường hoặc dấu tiếng Việt (ví dụ `ĐIỀU` khớp `dieu`). Mỗi tab hỗ trợ thêm, sửa, xóa. Một lớp phải có khoa và khóa hợp lệ. Không thể xóa danh mục có dữ liệu liên kết.
 - Tìm kiếm theo mã sinh viên, họ tên hoặc email không phân biệt chữ hoa/thường và không phân biệt dấu tiếng Việt (ví dụ `NGUYEN`, `Nguyễn` và `nguyễn` đều khớp cùng tên; hỗ trợ cả `Đ`/`đ` và `D`/`d`). Có thể kết hợp từ khóa với bộ lọc khoa/khóa/lớp và phân trang qua Fetch API.
 - Thống kê trang chủ theo khoa; kết quả dashboard được cache trong bộ nhớ, cache được xóa khi thay đổi hồ sơ sinh viên hoặc danh mục.
 - SQLite + EF Core, validation phía server/client, chống CSRF, Razor auto-encoding chống XSS, cookie HttpOnly/SameSite, session timeout, bộ nhớ đệm riêng tư cho trang giới thiệu.
