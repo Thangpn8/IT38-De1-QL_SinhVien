@@ -23,7 +23,9 @@
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Tổng quan</a></li>
-        <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Index">Sinh viên</a></li>
+        @if (User.IsInRole("Admin") || User.IsInRole("Member")) {
+          <li class="nav-item"><a class="nav-link" asp-controller="Students" asp-action="Index">Sinh viên</a></li>
+        }
         @if (User.IsInRole("Admin")) {
           <li class="nav-item"><a class="nav-link" asp-controller="Catalog" asp-action="Index" asp-route-kind="khoa">Danh mục đào tạo</a></li>
           <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Index">Báo cáo</a></li>

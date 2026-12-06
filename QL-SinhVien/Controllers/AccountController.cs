@@ -1,13 +1,16 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QLSinhVien.Data;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 
 public class AccountController(SignInManager<ApplicationUser> signInManager,
-    UserManager<ApplicationUser> userManager) : Controller
+    UserManager<ApplicationUser> userManager, ApplicationDbContext db) : Controller
 {
     [HttpGet, AllowAnonymous]
     [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
@@ -42,25 +45,49 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
     [AllowAnonymous]
     public IActionResult Register() => View(new RegisterViewModel());
 
+    /// <summary>
+    /// Sinh viên tự tạo tài khoản: tìm hồ sơ theo mã SV + ngày sinh rồi gắn tài khoản mới vào hồ sơ đó.
+    /// Thông báo lỗi dùng chung cho cả hai trường để không lộ mã sinh viên nào đang tồn tại.
+    /// </summary>
     [HttpPost, AllowAnonymous, ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (!ModelState.IsValid) return View(model);
+        var code = model.StudentCode.Trim().ToUpperInvariant();
+        var dob = model.DateOfBirth!.Value.Date;
+        var student = await db.Students.FirstOrDefaultAsync(s => s.StudentCode.ToUpper() == code
+            && s.DateOfBirth >= dob && s.DateOfBirth < dob.AddDays(1));
+        if (student is null)
+        {
+            ModelState.AddModelError(string.Empty, "Mã sinh viên hoặc ngày sinh không đúng với hồ sơ của nhà trường.");
+            return View(model);
+        }
+        if (student.UserId is not null)
+        {
+            ModelState.AddModelError(string.Empty, "Hồ sơ sinh viên này đã có tài khoản. Nếu quên mật khẩu, hãy liên hệ quản trị viên.");
+            return View(model);
+        }
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
         var user = new ApplicationUser
         {
             UserName = model.Email.Trim(), Email = model.Email.Trim(),
-            FullName = model.FullName.Trim(), CreatedAtUtc = DateTime.UtcNow
+            FullName = student.FullName, CreatedAtUtc = DateTime.UtcNow
         };
         var result = await userManager.CreateAsync(user, model.Password);
-        if (result.Succeeded)
+        if (result.Succeeded) result = await userManager.AddToRoleAsync(user, Roles.Student);
+        if (!result.Succeeded)
         {
-            await userManager.AddToRoleAsync(user, "Member");
-            await signInManager.SignInAsync(user, isPersistent: false);
-            HttpContext.Session.SetString("LastLoginUtc", DateTime.UtcNow.ToString("O"));
-            return RedirectToAction("Index", "Home");
+            foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+            return View(model);
         }
-        foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
-        return View(model);
+        student.UserId = user.Id;
+        await db.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        await signInManager.SignInAsync(user, isPersistent: false);
+        HttpContext.Session.SetString("LastLoginUtc", DateTime.UtcNow.ToString("O"));
+        return RedirectToAction("Index", "Home");
     }
 
     [HttpPost, Authorize, ValidateAntiForgeryToken]

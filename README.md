@@ -16,14 +16,18 @@ Có thể chạy `run-windows.bat` ở thư mục gốc của gói.
 
 ## Tài khoản demo (Development)
 
-- Email: `admin@abc.edu`
-- Mật khẩu: `Admin@12345`
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Quản trị viên | `admin@abc.edu` | `Admin@12345` |
+| Sinh viên (gắn với hồ sơ sinh viên đầu tiên) | `sinhvien@abc.edu` | `SinhVien@12345` |
 
-Đây chỉ là thông tin demo cho môi trường Development. Hãy thay đổi mật khẩu/tài khoản trước khi chia sẻ ứng dụng, không dùng cấu hình này trong Production. Có thể đổi tại `QL-SinhVien/appsettings.Development.json` (`SeedAdmin:Email`, `SeedAdmin:Password`). Nếu triển khai thật, đưa bí mật vào User Secrets/biến môi trường, không lưu trong source.
+Đây chỉ là thông tin demo cho môi trường Development. Hãy thay đổi mật khẩu/tài khoản trước khi chia sẻ ứng dụng, không dùng cấu hình này trong Production. Có thể đổi tại `QL-SinhVien/appsettings.Development.json` (`SeedAdmin`, `SeedStudent`). Nếu triển khai thật, đưa bí mật vào User Secrets/biến môi trường, không lưu trong source.
 
 ## Dữ liệu mẫu
 
-Lần khởi động đầu, SQLite tạo `QL-SinhVien/App_Data/studentportal.db`. Seeder tạo 4 khoa, 4 khóa, 16 lớp, 32 hồ sơ sinh viên giả lập và hai vai trò `Admin`, `Member`. Các hồ sơ, địa chỉ, email và số điện thoại mẫu chỉ dùng để minh họa; ứng dụng không gửi thư tới các địa chỉ `@abc.edu`. Đăng ký công khai chỉ cấp quyền `Member`.
+Lần khởi động đầu, SQLite tạo `QL-SinhVien/App_Data/studentportal.db`. Seeder tạo 4 khoa, 4 khóa, 16 lớp, 32 hồ sơ sinh viên giả lập và các vai trò `Admin`, `Member`, `SinhVien`. Các hồ sơ, địa chỉ, email và số điện thoại mẫu chỉ dùng để minh họa; ứng dụng không gửi thư tới các địa chỉ `@abc.edu`. Đăng ký công khai chỉ dành cho sinh viên: nhập mã sinh viên và ngày sinh đúng với hồ sơ, tài khoản mới được gắn với hồ sơ đó (vai trò `SinhVien`, mỗi hồ sơ một tài khoản). Xóa hồ sơ sinh viên thì tài khoản gắn kèm cũng bị xóa.
+
+Bản này thêm cột `UserId` vào bảng sinh viên. Ứng dụng dùng `EnsureCreated` nên **file CSDL tạo bởi bản trước không tự cập nhật**: hãy xóa (hoặc đổi tên) `QL-SinhVien/App_Data/studentportal.db` để ứng dụng tạo lại.
 
 Muốn làm mới dữ liệu demo: dừng ứng dụng và xóa `QL-SinhVien/App_Data/studentportal.db`, sau đó chạy lại. Không xóa file database nếu cần giữ dữ liệu.
 

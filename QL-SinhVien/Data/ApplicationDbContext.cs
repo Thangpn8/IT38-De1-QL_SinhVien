@@ -19,6 +19,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         builder.HasDbFunction(typeof(PortalSearch).GetMethod(nameof(PortalSearch.Contains))!)
             .HasName(PortalSearch.FunctionName);
         builder.Entity<Student>().HasIndex(s => s.StudentCode).IsUnique();
+        // Mỗi tài khoản gắn tối đa một hồ sơ; xóa tài khoản thì hồ sơ vẫn còn (UserId = null).
+        builder.Entity<Student>().HasIndex(s => s.UserId).IsUnique();
+        builder.Entity<Student>().HasOne(s => s.User).WithOne(u => u.Student)
+            .HasForeignKey<Student>(s => s.UserId).OnDelete(DeleteBehavior.SetNull);
         builder.Entity<Department>().HasIndex(d => d.Code).IsUnique();
         builder.Entity<Cohort>().HasIndex(c => c.Code).IsUnique();
         builder.Entity<ClassRoom>().HasIndex(c => c.ClassCode).IsUnique();

@@ -5,7 +5,7 @@
 <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="username" placeholder="ten@abc.edu"/><span asp-validation-for="Email" class="text-danger small"></span></div>
 <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Nhập mật khẩu"/><span asp-validation-for="Password" class="text-danger small"></span></div>
 <div class="form-check mb-4"><input asp-for="RememberMe" class="form-check-input"/><label asp-for="RememberMe" class="form-check-label">Duy trì đăng nhập</label></div>
-<button type="submit" class="btn btn-primary w-100 btn-lg">Đăng nhập</button></form><p class="auth-switch">Chưa có tài khoản? <a asp-action="Register">Đăng ký thành viên</a></p>
+<button type="submit" class="btn btn-primary w-100 btn-lg">Đăng nhập</button></form><p class="auth-switch">Chưa có tài khoản? <a asp-action="Register">Sinh viên đăng ký</a></p>
 
 </section><aside class="auth-side"><span class="eyebrow">MỘT NƠI, ĐỦ THÔNG TIN</span><h2>Quản lý sinh viên, khoa, khóa và lớp</h2><p>Danh sách, khoa, khóa và lớp được tổ chức rõ ràng; quyền quản trị được bảo vệ.</p><div class="side-metrics"><div><b>01</b><span>Tìm kiếm nhanh</span></div><div><b>02</b><span>Phân quyền an toàn</span></div></div></aside></div>
 @section Scripts { <partial name="_ValidationScriptsPartial"/> }

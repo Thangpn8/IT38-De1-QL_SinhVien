@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,8 @@ using QLSinhVien.Models.ViewModels;
 namespace QLSinhVien.Controllers;
 
 [Authorize(Roles = "Admin,Member")]
-public class StudentsController(ApplicationDbContext db, IStudentStatisticsService statistics) : Controller
+public class StudentsController(ApplicationDbContext db, IStudentStatisticsService statistics,
+    UserManager<ApplicationUser> userManager) : Controller
 {
     private const int PageSize = 10;
 
@@ -152,8 +154,11 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
     {
         var student = await db.Students.FindAsync(id);
         if (student is null) return NotFound();
+        // Xóa hồ sơ thì xóa luôn tài khoản sinh viên gắn kèm, tránh tài khoản "mồ côi" vẫn đăng nhập được.
+        var linkedUser = student.UserId is null ? null : await userManager.FindByIdAsync(student.UserId);
         db.Students.Remove(student);
         await db.SaveChangesAsync();
+        if (linkedUser is not null) await userManager.DeleteAsync(linkedUser);
         statistics.Invalidate();
         TempData["Success"] = "Đã xóa sinh viên.";
         return RedirectToAction(nameof(Index));
