@@ -14,7 +14,7 @@
 </div>
 <div class="row g-3">
  <div class="col-lg-7"><section class="panel h-100"><div class="panel-heading"><div><span class="eyebrow">PHÂN BỐ</span><h3>Sinh viên theo khoa</h3></div></div><div class="department-chart" id="departmentChart" data-labels="@string.Join("|", Model.ByDepartment.Select(x => x.DepartmentName))" data-values="@string.Join("|", Model.ByDepartment.Select(x => x.StudentCount))">
- @foreach (var item in Model.ByDepartment) { var max = Math.Max(1, Model.ByDepartment.Max(x => x.StudentCount)); <div class="chart-row"><span class="chart-name">@item.DepartmentName</span><div class="chart-track"><div class="chart-fill" style="width:@((int)(100.0 * item.StudentCount / max))%"></div></div><strong>@item.StudentCount</strong></div> }
+ @foreach (var item in Model.ByDepartment) { var max = Math.Max(1, Model.ByDepartment.Max(x => x.StudentCount)); <div class="chart-row"><span class="chart-name">@item.DepartmentName</span><div class="chart-track"><div class="chart-fill w-pct-@((int)(100.0 * item.StudentCount / max))"></div></div><strong>@item.StudentCount</strong></div> }
  </div><div class="chart-caption">Số lượng sinh viên theo khoa · dữ liệu được tổng hợp trong hệ thống</div></section></div>
  <div class="col-lg-5"><section class="panel h-100 feature-panel"><span class="eyebrow">BẮT ĐẦU NHANH</span><h3>Tra cứu đúng thông tin</h3><p>Lọc danh sách theo khoa, khóa, lớp hoặc tìm theo mã sinh viên, họ tên và email.</p><ul class="feature-list"><li><span>01</span>Tìm kiếm và phân trang</li><li><span>02</span>Hồ sơ cập nhật tập trung</li><li><span>03</span>Quyền quản trị tách biệt</li></ul><a asp-controller="Students" asp-action="Index" class="text-link">Mở danh sách <span aria-hidden="true">→</span></a></section></div>
 </div>
