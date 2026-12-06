@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace QLSinhVien.ViewModels;
+namespace QLSinhVien.Models.ViewModels;
 
 public sealed record ReportGroupRow(string Code, string Name, int ClassCount, int StudentCount);
 

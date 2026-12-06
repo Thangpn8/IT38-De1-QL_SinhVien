@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using QLSinhVien.Models;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 

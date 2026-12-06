@@ -3,9 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Data;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 using QLSinhVien.Services;
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 

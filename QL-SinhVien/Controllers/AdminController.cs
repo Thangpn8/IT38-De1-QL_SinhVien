@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Models;
+using QLSinhVien.Models.ViewModels;
 using QLSinhVien.Services;
 
 namespace QLSinhVien.Controllers;

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-namespace QLSinhVien.Models;
+namespace QLSinhVien.Models.ViewModels;
 
 public class AdminCreateUserViewModel
 {

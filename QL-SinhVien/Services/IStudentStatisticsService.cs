@@ -1,4 +1,4 @@
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 namespace QLSinhVien.Services;
 
 public interface IStudentStatisticsService

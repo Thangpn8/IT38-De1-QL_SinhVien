@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace QLSinhVien.ViewModels;
+namespace QLSinhVien.Models.ViewModels;
 
 public sealed class CatalogInput
 {

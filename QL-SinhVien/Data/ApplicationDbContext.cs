@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 
 namespace QLSinhVien.Data;

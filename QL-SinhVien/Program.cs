@@ -3,13 +3,21 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Data;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 using QLSinhVien.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = new SqliteConnectionStringBuilder(
-    builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=studentportal.db")
-    { ForeignKeys = true }.ToString();
+// File SQLite nằm trong App_Data, tính theo thư mục dự án (không phụ thuộc thư mục đang đứng khi chạy dotnet run).
+var sqlite = new SqliteConnectionStringBuilder(
+    builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=App_Data/studentportal.db")
+    { ForeignKeys = true };
+if (!Path.IsPathRooted(sqlite.DataSource) && sqlite.DataSource != ":memory:")
+{
+    sqlite.DataSource = Path.Combine(builder.Environment.ContentRootPath, sqlite.DataSource.Replace('\\', '/'));
+    Directory.CreateDirectory(Path.GetDirectoryName(sqlite.DataSource)!);
+}
+var connectionString = sqlite.ToString();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString)
     .AddInterceptors(new SqliteSearchInterceptor()));

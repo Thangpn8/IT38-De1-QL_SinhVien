@@ -23,9 +23,9 @@ Có thể chạy `run-windows.bat` ở thư mục gốc của gói.
 
 ## Dữ liệu mẫu
 
-Lần khởi động đầu, SQLite tạo `studentportal.db` trong thư mục chạy ứng dụng. Seeder tạo 4 khoa, 4 khóa, 16 lớp, 32 hồ sơ sinh viên giả lập và hai vai trò `Admin`, `Member`. Các hồ sơ, địa chỉ, email và số điện thoại mẫu chỉ dùng để minh họa; ứng dụng không gửi thư tới các địa chỉ `@abc.edu`. Đăng ký công khai chỉ cấp quyền `Member`.
+Lần khởi động đầu, SQLite tạo `QL-SinhVien/App_Data/studentportal.db`. Seeder tạo 4 khoa, 4 khóa, 16 lớp, 32 hồ sơ sinh viên giả lập và hai vai trò `Admin`, `Member`. Các hồ sơ, địa chỉ, email và số điện thoại mẫu chỉ dùng để minh họa; ứng dụng không gửi thư tới các địa chỉ `@abc.edu`. Đăng ký công khai chỉ cấp quyền `Member`.
 
-Muốn làm mới dữ liệu demo: dừng ứng dụng và xóa `QL-SinhVien/studentportal.db`, sau đó chạy lại. Không xóa file database nếu cần giữ dữ liệu.
+Muốn làm mới dữ liệu demo: dừng ứng dụng và xóa `QL-SinhVien/App_Data/studentportal.db`, sau đó chạy lại. Không xóa file database nếu cần giữ dữ liệu.
 
 ## Chức năng
 
@@ -80,7 +80,7 @@ Excel được tạo bằng ClosedXML. Không cần đổi cấu trúc cơ sở 
 3. Chọn **Lớp → Thêm lớp**. Ví dụ: `KHMT-K26A` / `KHMT K26A`, chọn khoa và khóa vừa tạo.
 4. Vào **Sinh viên → Thêm sinh viên**, chọn lớp mới, lưu. Kiểm tra hồ sơ với bộ lọc lớp và thử tìm bằng hai cách viết hoa/thường của cùng mã, tên có dấu hoặc email. Với dữ liệu mẫu có thể dùng `NGUYỄN` và `nguyễn`.
 5. Thử xóa lớp đang có sinh viên, hoặc xóa khoa/khóa đang có lớp: hệ thống hiển thị cảnh báo và không xóa. Đăng nhập bằng Member: không có mục Danh mục đào tạo và không được truy cập trực tiếp.
-6. Nếu đang dùng bản cũ và muốn giữ dữ liệu, dừng ứng dụng, sao lưu `studentportal.db`, rồi đặt bản sao vào thư mục cạnh `QL-SinhVien.csproj` của bản mới trước khi chạy. Bản này không đổi cấu trúc bảng; dữ liệu mẫu chỉ được tạo khi cơ sở dữ liệu được khởi tạo mới.
+6. Nếu đang dùng bản cũ và muốn giữ dữ liệu, dừng ứng dụng, sao lưu `studentportal.db`, rồi đặt bản sao vào `QL-SinhVien/App_Data/` của bản mới trước khi chạy. Bản này không đổi cấu trúc bảng; dữ liệu mẫu chỉ được tạo khi cơ sở dữ liệu được khởi tạo mới.
 
 ## Nội dung gói
 
@@ -89,11 +89,13 @@ Gói gồm source code MVC, dữ liệu seeder tự động, tài liệu README 
 ## Cấu trúc thư mục
 
 - `QL-SinhVien/Controllers`: luồng HTTP và nghiệp vụ MVC.
-- `QL-SinhVien/Models`, `ViewModels`: thực thể EF Core, biểu mẫu và mô hình trình bày.
+- `QL-SinhVien/Models`: thực thể EF Core; `Models/ViewModels`: biểu mẫu và mô hình trình bày.
 - `QL-SinhVien/Data`: DbContext và khởi tạo dữ liệu demo.
+- `QL-SinhVien/Infrastructure`: tiện ích dùng chung (tìm kiếm không dấu cho SQLite).
 - `QL-SinhVien/Services`: thống kê và cache.
 - `QL-SinhVien/Views`: giao diện Razor.
 - `QL-SinhVien/wwwroot`: CSS/JavaScript.
+- `QL-SinhVien/App_Data`: file SQLite `studentportal.db` (tự tạo, không đưa lên git).
 - `BaoCao.pdf`: báo cáo dự án (cần điền danh sách thành viên/giảng viên nếu dùng để nộp).
 
 ## Ghi chú triển khai
