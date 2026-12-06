@@ -131,3 +131,4 @@
 .status-pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:.7rem;font-weight:700;white-space:nowrap}
 .status-active{background:#eaf5df;color:#4e8b30}
 .status-locked{background:#fdecea;color:#b0443e}
+.form-card-narrow{max-width:620px}

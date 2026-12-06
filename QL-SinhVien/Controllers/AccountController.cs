@@ -102,6 +102,30 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
         return RedirectToAction(nameof(Login));
     }
 
+    // Mọi vai trò đều tự đổi được mật khẩu của mình (menu tên người dùng > Đổi mật khẩu).
+    [HttpGet, Authorize]
+    public IActionResult ChangePassword() => View(new ChangePasswordViewModel());
+
+    [HttpPost, Authorize, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+        var user = await userManager.GetUserAsync(User);
+        if (user is null) return Challenge();
+
+        var result = await userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty,
+                    error.Code == "PasswordMismatch" ? "Mật khẩu hiện tại không đúng." : error.Description);
+            return View(model);
+        }
+        await signInManager.RefreshSignInAsync(user);
+        TempData["Success"] = "Đổi mật khẩu thành công.";
+        return RedirectToAction("Index", "Home");
+    }
+
     [AllowAnonymous]
     public IActionResult AccessDenied() => View();
 }
