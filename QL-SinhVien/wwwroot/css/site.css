@@ -121,3 +121,13 @@
 .w-pct-98{width:98%}
 .w-pct-99{width:99%}
 .w-pct-100{width:100%}
+
+/* Menu: huy hiệu vai trò, tab danh mục, nhãn trạng thái */
+.role-badge{display:inline-block;border-radius:20px;padding:2px 8px;margin-left:4px;font-size:.68rem;font-weight:700;background:var(--green);color:var(--navy-deep)}
+.portal-nav .nav-link.active{color:#fff!important;font-weight:700}
+.portal-nav .dropdown-menu{border-radius:10px;border-color:var(--line);box-shadow:var(--shadow)}
+.catalog-tabs .nav-link{border:1px solid var(--line);background:#fff;color:#4b6378;font-weight:600;border-radius:10px}
+.catalog-tabs .nav-link.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.status-pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.status-active{background:#eaf5df;color:#4e8b30}
+.status-locked{background:#fdecea;color:#b0443e}
