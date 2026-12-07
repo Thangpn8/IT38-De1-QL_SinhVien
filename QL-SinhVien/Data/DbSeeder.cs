@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 
 namespace QLSinhVien.Data;
@@ -10,7 +11,7 @@ public static class DbSeeder
         RoleManager<IdentityRole> roleManager, IConfiguration configuration, bool isDevelopment)
     {
         var databaseCreated = await db.Database.EnsureCreatedAsync();
-        foreach (var role in new[] { "Admin", "Member" })
+        foreach (var role in Roles.All)
             if (!await roleManager.RoleExistsAsync(role))
                 await roleManager.CreateAsync(new IdentityRole(role));
 
@@ -64,20 +65,41 @@ public static class DbSeeder
         }
 
         if (!isDevelopment) return;
-        var email = configuration["SeedAdmin:Email"];
-        var password = configuration["SeedAdmin:Password"];
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;
+        await SeedAccountAsync(db, userManager, configuration.GetSection("SeedAdmin"), "Quản trị viên demo", Roles.Admin);
+        await SeedAccountAsync(db, userManager, configuration.GetSection("SeedStaff"), "Giáo vụ demo", Roles.Staff);
+
+        // Tài khoản sinh viên demo gắn với hồ sơ đầu tiên chưa có tài khoản.
+        var student = await db.Students.OrderBy(s => s.Id).FirstOrDefaultAsync(s => s.UserId == null);
+        if (student is not null)
+        {
+            var user = await SeedAccountAsync(db, userManager, configuration.GetSection("SeedStudent"), student.FullName, Roles.Student);
+            if (user is not null)
+            {
+                student.UserId = user.Id;
+                await db.SaveChangesAsync();
+            }
+        }
+    }
+
+    /// <summary>Tạo một tài khoản demo theo cấu hình (Email, Password). Trả về null nếu thiếu cấu hình hoặc email đã tồn tại.</summary>
+    private static async Task<ApplicationUser?> SeedAccountAsync(ApplicationDbContext db, UserManager<ApplicationUser> userManager,
+        IConfigurationSection settings, string fullName, string role)
+    {
+        var email = settings["Email"];
+        var password = settings["Password"];
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return null;
 
         // Never promote an existing account just because its email matches the seed settings.
-        if (await userManager.FindByEmailAsync(email) is not null) return;
+        if (await userManager.FindByEmailAsync(email) is not null) return null;
         await using var transaction = await db.Database.BeginTransactionAsync();
-        var admin = new ApplicationUser { UserName = email, Email = email, FullName = "Quản trị viên demo", EmailConfirmed = true };
-        var create = await userManager.CreateAsync(admin, password);
+        var user = new ApplicationUser { UserName = email, Email = email, FullName = fullName, EmailConfirmed = true };
+        var create = await userManager.CreateAsync(user, password);
         if (!create.Succeeded)
             throw new InvalidOperationException("Không thể tạo tài khoản demo: " + string.Join("; ", create.Errors.Select(e => e.Description)));
-        var assign = await userManager.AddToRoleAsync(admin, "Admin");
+        var assign = await userManager.AddToRoleAsync(user, role);
         if (!assign.Succeeded)
             throw new InvalidOperationException("Không thể cấp quyền cho tài khoản demo: " + string.Join("; ", assign.Errors.Select(e => e.Description)));
         await transaction.CommitAsync();
+        return user;
     }
 }

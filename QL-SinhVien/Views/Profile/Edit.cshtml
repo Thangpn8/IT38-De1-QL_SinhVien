@@ -1,0 +1,19 @@
+@model ProfileEditViewModel
+@{
+    ViewData["Title"] = "Cập nhật thông tin liên hệ";
+    var student = (Student)ViewData["Student"]!;
+}
+<div class="page-title-row">
+    <div><span class="eyebrow text-green">HỒ SƠ CÁ NHÂN</span><h1>Cập nhật thông tin liên hệ</h1><p>@student.FullName · @student.StudentCode. Sinh viên chỉ được sửa email, số điện thoại và địa chỉ.</p></div>
+    <a asp-action="Index" class="btn btn-light">Quay lại hồ sơ</a>
+</div>
+<section class="content-card form-card">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger small"></span></div>
+        <div class="mb-3"><label asp-for="Address" class="form-label"></label><textarea asp-for="Address" class="form-control" rows="2"></textarea><span asp-validation-for="Address" class="text-danger small"></span></div>
+        <div class="form-footer"><a asp-action="Index" class="btn btn-light">Hủy</a><button type="submit" class="btn btn-primary">Lưu</button></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

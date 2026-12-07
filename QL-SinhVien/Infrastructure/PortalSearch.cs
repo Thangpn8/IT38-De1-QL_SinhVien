@@ -4,7 +4,7 @@ using System.Text;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-namespace QLSinhVien.Data;
+namespace QLSinhVien.Infrastructure;
 
 /// <summary>
 /// Accent-insensitive, case-insensitive text matching shared by the student and

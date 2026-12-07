@@ -1,10 +1,13 @@
 using System.ComponentModel.DataAnnotations;
-namespace QLSinhVien.Models;
+namespace QLSinhVien.Models.ViewModels;
 
+/// <summary>Sinh viên tự đăng ký: mã SV và ngày sinh phải khớp hồ sơ do nhà trường nhập trước.</summary>
 public class RegisterViewModel
 {
-    [Required, StringLength(100, MinimumLength = 2), Display(Name = "Họ và tên")]
-    public string FullName { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Vui lòng nhập mã sinh viên."), StringLength(20), Display(Name = "Mã sinh viên")]
+    public string StudentCode { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Vui lòng nhập ngày sinh."), DataType(DataType.Date), Display(Name = "Ngày sinh")]
+    public DateTime? DateOfBirth { get; set; }
     [Required, EmailAddress, Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
     [Required, StringLength(100, MinimumLength = 8), DataType(DataType.Password), Display(Name = "Mật khẩu")]

@@ -48,3 +48,9 @@
     if (button && !button.disabled) refresh(Number(button.dataset.page));
   });
 })();
+
+// Form có data-confirm: hỏi lại trước khi gửi (ví dụ Khóa / Đặt lại mật khẩu ở trang Tài khoản).
+document.addEventListener('submit', event => {
+  const message = event.target.dataset?.confirm;
+  if (message && !window.confirm(message)) event.preventDefault();
+});

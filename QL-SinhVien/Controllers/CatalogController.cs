@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Data;
 using QLSinhVien.Models;
 using QLSinhVien.Services;
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 

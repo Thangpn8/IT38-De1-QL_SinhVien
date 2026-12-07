@@ -2,7 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Data;
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Services;
 

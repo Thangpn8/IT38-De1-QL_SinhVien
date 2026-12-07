@@ -1,16 +1,20 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QLSinhVien.Data;
+using QLSinhVien.Infrastructure;
 using QLSinhVien.Models;
 using QLSinhVien.Services;
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Controllers;
 
-[Authorize(Roles = "Admin,Member")]
-public class StudentsController(ApplicationDbContext db, IStudentStatisticsService statistics) : Controller
+// Quản trị viên và Giáo vụ: xem, tìm kiếm, thêm, sửa, xóa hồ sơ sinh viên.
+[Authorize(Roles = Roles.Management)]
+public class StudentsController(ApplicationDbContext db, IStudentStatisticsService statistics,
+    UserManager<ApplicationUser> userManager) : Controller
 {
     private const int PageSize = 10;
 
@@ -78,7 +82,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return string.IsNullOrEmpty(term) ? null : term;
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Create(int? classRoomId = null)
     {
@@ -88,7 +91,7 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return View(new Student { DateOfBirth = DateTime.Today.AddYears(-20), ClassRoomId = selected });
     }
 
-    [HttpPost, Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Student student)
     {
         await ValidateStudentAsync(student);
@@ -103,7 +106,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id, int? classRoomId = null)
     {
@@ -115,7 +117,7 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return View(student);
     }
 
-    [HttpPost, Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, Student student)
     {
         if (id != student.Id) return BadRequest();
@@ -137,7 +139,6 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
         var student = await db.Students.AsNoTracking().Include(s => s.ClassRoom)
@@ -146,13 +147,16 @@ public class StudentsController(ApplicationDbContext db, IStudentStatisticsServi
         return student is null ? NotFound() : View(student);
     }
 
-    [HttpPost, ActionName("Delete"), Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var student = await db.Students.FindAsync(id);
         if (student is null) return NotFound();
+        // Xóa hồ sơ thì xóa luôn tài khoản sinh viên gắn kèm, tránh tài khoản "mồ côi" vẫn đăng nhập được.
+        var linkedUser = student.UserId is null ? null : await userManager.FindByIdAsync(student.UserId);
         db.Students.Remove(student);
         await db.SaveChangesAsync();
+        if (linkedUser is not null) await userManager.DeleteAsync(linkedUser);
         statistics.Invalidate();
         TempData["Success"] = "Đã xóa sinh viên.";
         return RedirectToAction(nameof(Index));

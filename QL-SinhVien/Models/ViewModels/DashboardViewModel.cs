@@ -1,4 +1,4 @@
-namespace QLSinhVien.ViewModels;
+namespace QLSinhVien.Models.ViewModels;
 public class DashboardViewModel
 {
     public int TotalStudents { get; set; }

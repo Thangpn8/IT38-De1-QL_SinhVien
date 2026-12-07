@@ -1,5 +1,5 @@
 using QLSinhVien.Models;
-namespace QLSinhVien.ViewModels;
+namespace QLSinhVien.Models.ViewModels;
 public class StudentListViewModel
 {
     public List<Student> Students { get; set; } = new();

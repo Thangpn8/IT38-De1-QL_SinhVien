@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-namespace QLSinhVien.Models;
+namespace QLSinhVien.Models.ViewModels;
 
 public class AdminCreateUserViewModel
 {
@@ -9,6 +9,6 @@ public class AdminCreateUserViewModel
     public string Email { get; set; } = string.Empty;
     [Required, StringLength(100, MinimumLength = 8), DataType(DataType.Password), Display(Name = "Mật khẩu tạm")]
     public string Password { get; set; } = string.Empty;
-    [Required, RegularExpression("^(Admin|Member)$", ErrorMessage = "Vai trò không hợp lệ."), Display(Name = "Vai trò")]
-    public string Role { get; set; } = "Member";
+    [Required, RegularExpression("^(Admin|GiaoVu)$", ErrorMessage = "Vai trò không hợp lệ."), Display(Name = "Vai trò")]
+    public string Role { get; set; } = "GiaoVu";
 }

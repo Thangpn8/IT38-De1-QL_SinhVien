@@ -1,6 +1,6 @@
 using System.Globalization;
 using ClosedXML.Excel;
-using QLSinhVien.ViewModels;
+using QLSinhVien.Models.ViewModels;
 
 namespace QLSinhVien.Services;
 

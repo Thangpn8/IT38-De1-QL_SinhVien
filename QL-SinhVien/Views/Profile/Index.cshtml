@@ -1,0 +1,33 @@
+@model Student
+@{ ViewData["Title"] = "Hồ sơ của tôi"; }
+<div class="page-title-row">
+    <div><span class="eyebrow text-green">HỒ SƠ CÁ NHÂN</span><h1>@Model.FullName</h1><p>@Model.StudentCode · Lớp @Model.ClassRoom.ClassCode</p></div>
+    <a asp-action="Edit" class="btn btn-primary">Cập nhật liên hệ</a>
+</div>
+<div class="row g-3">
+    <div class="col-lg-7">
+        <section class="content-card h-100">
+            <h2 class="h5">Thông tin cá nhân</h2>
+            <dl class="detail-grid">
+                <dt>Mã sinh viên</dt><dd>@Model.StudentCode</dd>
+                <dt>Họ và tên</dt><dd>@Model.FullName</dd>
+                <dt>Ngày sinh</dt><dd>@(Model.DateOfBirth?.ToString("dd/MM/yyyy") ?? "—")</dd>
+                <dt>Giới tính</dt><dd>@(Model.Gender ?? "—")</dd>
+                <dt>Email liên hệ</dt><dd>@(Model.Email ?? "—")</dd>
+                <dt>Số điện thoại</dt><dd>@(Model.Phone ?? "—")</dd>
+                <dt>Địa chỉ</dt><dd>@(Model.Address ?? "—")</dd>
+            </dl>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="content-card h-100">
+            <h2 class="h5">Học tập</h2>
+            <dl class="detail-grid">
+                <dt>Khoa</dt><dd>@Model.ClassRoom.Department.Name</dd>
+                <dt>Khóa</dt><dd>@Model.ClassRoom.Cohort.Name</dd>
+                <dt>Lớp</dt><dd>@Model.ClassRoom.ClassCode — @Model.ClassRoom.Name</dd>
+            </dl>
+            <p class="form-text">Thông tin học tập do nhà trường quản lý. Nếu có sai sót, vui lòng liên hệ quản trị viên.</p>
+        </section>
+    </div>
+</div>

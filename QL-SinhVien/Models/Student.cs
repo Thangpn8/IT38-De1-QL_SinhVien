@@ -16,4 +16,7 @@ public class Student
     [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn lớp hành chính.")] public int ClassRoomId { get; set; }
     [BindNever, ValidateNever] public ClassRoom ClassRoom { get; set; } = null!;
     [BindNever] public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    /// <summary>Tài khoản đăng nhập của sinh viên (null nếu sinh viên chưa đăng ký).</summary>
+    [BindNever, ValidateNever] public string? UserId { get; set; }
+    [BindNever, ValidateNever] public ApplicationUser? User { get; set; }
 }

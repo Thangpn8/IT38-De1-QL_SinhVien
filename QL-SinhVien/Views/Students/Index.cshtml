@@ -1,7 +1,7 @@
 @model StudentListViewModel
 @{ ViewData["Title"] = "Danh sách sinh viên"; }
 <div class="page-title-row"><div><span class="eyebrow text-green">TRA CỨU HỒ SƠ</span><h1>Danh sách sinh viên</h1><p>Lọc theo khoa, khóa, lớp hoặc tìm theo mã, họ tên, email. Tìm kiếm không phân biệt chữ hoa/thường hoặc dấu tiếng Việt.</p></div>
-@if (User.IsInRole("Admin")) { <a class="btn btn-primary" asp-action="Create"><span aria-hidden="true">+</span> Thêm sinh viên</a> }</div>
+@if (User.IsInRole("Admin") || User.IsInRole("GiaoVu")) { <a class="btn btn-primary" asp-action="Create"><span aria-hidden="true">+</span> Thêm sinh viên</a> }</div>
 <section class="panel filter-panel"><form id="studentFilter" asp-action="Index" method="get" data-results="#studentResults">
 <div class="filter-grid"><div class="filter-search"><label for="search" class="form-label">Tìm kiếm</label><div class="search-input"><span aria-hidden="true">⌕</span><input id="search" name="search" value="@Model.Search" class="form-control" maxlength="100" placeholder="Mã sinh viên, họ tên hoặc email"/></div></div>
 <div><label for="departmentId" class="form-label">Khoa</label><select id="departmentId" name="departmentId" class="form-select"><option value="">Tất cả khoa</option>@foreach (var d in Model.Departments) { <option value="@d.Id" selected="@(Model.DepartmentId == d.Id)">@d.Name</option> }</select></div>
