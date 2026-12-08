@@ -12,6 +12,8 @@ namespace QLSinhVien.Controllers;
 public class AccountController(SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager, ApplicationDbContext db) : Controller
 {
+    // [AllowAnonymous] cho người chưa đăng nhập vào được. Thiếu nó thì muốn vào trang login lại phải login trước.
+    //NoStore cấm trình duyệt cache trang này.
     [HttpGet, AllowAnonymous]
     [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Login(string? returnUrl = null)
@@ -82,7 +84,8 @@ public class AccountController(SignInManager<ApplicationUser> signInManager,
         if (result.Succeeded) result = await userManager.AddToRoleAsync(user, Roles.Student);
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+            // Email cũng là tên đăng nhập nên Identity báo trùng 2 lần (UserName + Email): Distinct để chỉ hiện 1 dòng.
+            foreach (var message in result.Errors.Select(e => e.Description).Distinct()) ModelState.AddModelError(string.Empty, message);
             return View(model);
         }
         student.UserId = user.Id;

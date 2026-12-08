@@ -43,22 +43,25 @@ public static class DbSeeder
 
         if (databaseCreated)
         {
-            var classes = await db.ClassRooms.OrderBy(c => c.Id).ToListAsync();
+            var classes = await db.ClassRooms.Include(c => c.Cohort).OrderBy(c => c.Id).ToListAsync();
             var firstNames = new[] { "Nguyễn Minh", "Trần Gia", "Lê Hoàng", "Phạm Ngọc", "Võ Thanh", "Đặng Hải", "Bùi Khánh", "Đỗ Anh", "Hoàng Mai", "Phan Tuấn" };
             var lastNames = new[] { "An", "Bình", "Chi", "Dũng", "Giang", "Hà", "Khôi", "Lan", "Minh", "Nam", "Phúc", "Quỳnh", "Sơn", "Trang", "Vy" };
             for (var i = 1; i <= 32; i++)
             {
                 var n = i - 1;
+                var classRoom = classes[n % classes.Count];
+                // Ngày sinh khớp khóa học: vào trường năm 18 hoặc 19 tuổi, luôn hợp lệ với [BirthDate(16, 70)].
+                var birthYear = classRoom.Cohort.StartYear - 18 - n % 2;
                 db.Students.Add(new Student
                 {
                     StudentCode = $"SV{2022 + n % 4}{i:000}",
                     FullName = $"{firstNames[n % firstNames.Length]} {lastNames[(n * 7) % lastNames.Length]}",
-                    DateOfBirth = new DateTime(2002 + n % 5, 1 + n % 12, 1 + (n * 3) % 27),
+                    DateOfBirth = new DateTime(birthYear, 1 + n % 12, 1 + (n * 3) % 27),
                     Gender = n % 2 == 0 ? "Nam" : "Nữ",
                     Email = $"student{i:00}@abc.edu",
                     Phone = $"+84000000{i:03}",
                     Address = "Địa chỉ dữ liệu mẫu",
-                    ClassRoomId = classes[n % classes.Count].Id
+                    ClassRoomId = classRoom.Id
                 });
             }
             await db.SaveChangesAsync();
