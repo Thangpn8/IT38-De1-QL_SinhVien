@@ -57,7 +57,7 @@ public class AdminController(UserManager<ApplicationUser> userManager, Applicati
             TempData["Success"] = $"Đã tạo tài khoản {Roles.DisplayName(model.Role)}.";
             return RedirectToAction(nameof(Users));
         }
-        foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+        foreach (var message in result.Errors.Select(e => e.Description).Distinct()) ModelState.AddModelError(string.Empty, message);
         return View(model);
     }
 

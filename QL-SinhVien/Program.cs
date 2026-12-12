@@ -33,6 +33,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
+.AddErrorDescriber<VietnameseIdentityErrorDescriber>()
 .AddDefaultTokenProviders();
 
 // Khóa tài khoản / đặt lại mật khẩu có hiệu lực với phiên đang mở trong tối đa 1 phút.
@@ -50,7 +51,22 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
 });
 builder.Services.AddControllersWithViews(options =>
-    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    // Câu lỗi tiếng Việt khi giá trị gửi lên sai kiểu (ví dụ chữ vào ô số, ngày sai định dạng).
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetValueMustNotBeNullAccessor(field => $"Vui lòng nhập {field}.");
+    messages.SetMissingBindRequiredValueAccessor(field => $"Thiếu giá trị cho {field}.");
+    messages.SetMissingKeyOrValueAccessor(() => "Thiếu giá trị.");
+    messages.SetMissingRequestBodyRequiredValueAccessor(() => "Thiếu dữ liệu gửi lên.");
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Giá trị '{value}' không hợp lệ cho {field}.");
+    messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => $"Giá trị '{value}' không hợp lệ.");
+    messages.SetUnknownValueIsInvalidAccessor(field => $"Giá trị của {field} không hợp lệ.");
+    messages.SetNonPropertyUnknownValueIsInvalidAccessor(() => "Giá trị không hợp lệ.");
+    messages.SetValueIsInvalidAccessor(value => $"Giá trị '{value}' không hợp lệ.");
+    messages.SetValueMustBeANumberAccessor(field => $"{field} phải là số.");
+    messages.SetNonPropertyValueMustBeANumberAccessor(() => "Giá trị phải là số.");
+});
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<IStudentStatisticsService, StudentStatisticsService>();
 builder.Services.AddScoped<StudentReportService>();
