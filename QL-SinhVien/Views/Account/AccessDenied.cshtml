@@ -1,2 +1,9 @@
-@{ ViewData["Title"] = "Không đủ quyền"; }
-<div class="empty-state"><div class="empty-icon">403</div><h1>Bạn chưa được cấp quyền này</h1><p>Thành viên có thể tra cứu thông tin; chỉ tài khoản quản trị viên mới được thay đổi dữ liệu.</p><a asp-controller="Home" asp-action="Index" class="btn btn-primary">Về trang tổng quan</a></div>
+@{
+    ViewData["Title"] = "Không đủ quyền";
+}
+<div class="empty-state">
+    <div class="empty-icon">403</div>
+    <h1>Bạn chưa được cấp quyền này</h1>
+    <p>Thành viên có thể tra cứu thông tin; chỉ tài khoản quản trị viên mới được thay đổi dữ liệu.</p><a
+    asp-controller="Home" asp-action="Index" class="btn btn-primary">Về trang tổng quan</a>
+</div>
